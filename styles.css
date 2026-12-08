@@ -46,6 +46,10 @@ html[data-font-size="xlarge"] {
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   font-size: calc(16px * var(--font-scale));
   scroll-behavior: smooth;
