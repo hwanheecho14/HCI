@@ -146,10 +146,10 @@
       if (!bubble) return;
       if (mode === "quick") {
         bubble.innerHTML =
-          "<strong>빠른 실행 모드</strong>예요! 불필요한 설명을 줄여 자주 쓰는 기능을 바로 열 수 있어요.";
+          "<strong>빠른 실행 모드</strong>예요! 설명을 줄이고 자주 쓰는 기능을 단축키로 바로 열어요.";
       } else {
         bubble.innerHTML =
-          "안녕! <strong>초보자 가이드 모드</strong>에서는 공결·장학·휴학 절차를 단계별로 함께 확인해 드려요.";
+          "<strong>초보자 가이드 모드</strong>예요! 공결·장학·휴학 절차를 단계별로 함께 안내해 드려요.";
       }
     }
 

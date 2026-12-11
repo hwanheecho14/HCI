@@ -84,8 +84,8 @@
         <span class="hero-eyebrow">HANYANG UNIVERSITY · HCI UX PROTOTYPE</span>
         <h1>원하는 학사 기능과 커리큘럼을<br />한 번에 찾고, 순서대로 처리하세요</h1>
         <p class="hero-desc">
-          정확한 행정 용어를 외우지 않아도 됩니다. 일상어(<strong>공결, 장학, 학비, 커리큘럼</strong>)나
-          초성(<code>ㄱㄱ</code>, <code>ㅋㄹㅋㄹ</code>)으로 메뉴·과목·공지를 즉시 검색해 보세요.
+          정확한 행정 용어를 외우지 않아도 됩니다. 일상어(<strong>공결, 장학, 학비, 커리큘럼</strong>)나<br class="desktop-br" />
+          초성(<code>ㄱㄱ</code>, <code>ㅋㄹㅋㄹ</code>)으로 메뉴 · 과목 · 공지를 즉시 검색해 보세요.
         </p>
       </div>
 
@@ -144,7 +144,7 @@
         <div class="mascot-strip-left">
           <div class="mascot-avatar" id="hero-hanyangie-avatar"></div>
           <p class="mascot-speech" id="hero-hanyangie-speech">
-            안녕! <strong>초보자 가이드 모드</strong>에서는 공결·장학·휴학 절차를 단계별로 함께 확인해 드려요.
+            <strong>초보자 가이드 모드</strong>예요! 공결·장학·휴학 절차를 단계별로 함께 안내해 드려요.
           </p>
         </div>
         <div class="mascot-strip-actions">
@@ -187,7 +187,10 @@
             <h3>내 신청 진행 현황 <span class="count-pill subtle" id="status-count-pill">1</span></h3>
             <p>제출한 신청이 현재 어느 단계에 있는지 한눈에 확인하고, 시연용으로 다음 단계를 진행해 볼 수 있습니다.</p>
           </div>
-          <button type="button" class="btn-outline-sm" data-open-menu="excused-absence">+ 새 공결 모의 신청</button>
+          <div class="mascot-strip-actions">
+            <button type="button" class="btn-outline-sm" id="reset-submissions-btn">샘플 초기화</button>
+            <button type="button" class="btn-outline-sm" data-open-menu="excused-absence">+ 새 공결 모의 신청</button>
+          </div>
         </div>
         <div class="tracker-list" id="submission-status-list"></div>
       </div>

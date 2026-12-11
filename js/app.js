@@ -843,11 +843,21 @@
     el.searchClear.addEventListener("click", () => {
       state.query = "";
       el.searchInput.value = "";
-      el.searchInput.focus();
-      renderDropdown(true);
+      el.searchClear.hidden = true;
+      closeDropdown();
       renderCategoryTabs();
       renderMenuBoard();
     });
+
+    const resetSubmissionsBtn = document.getElementById("reset-submissions-btn");
+    if (resetSubmissionsBtn) {
+      resetSubmissionsBtn.addEventListener("click", () => {
+        state.submissions = INITIAL_SUBMISSIONS.slice();
+        saveStorage(KEYS.submissions, state.submissions);
+        renderSubmissions();
+        showToast("진행 현황을 기본 샘플 상태로 초기화했습니다.");
+      });
+    }
 
     el.recentClear.addEventListener("click", () => {
       state.recent = [];

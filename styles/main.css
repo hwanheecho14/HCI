@@ -25,6 +25,8 @@ body {
   background: var(--canvas);
   color: var(--ink);
   line-height: 1.58;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -3101,6 +3103,10 @@ body.hci-mode .dash-section.hci-anchor {
 
   .hero-copy h1 {
     font-size: 1.48rem;
+  }
+
+  .desktop-br {
+    display: none;
   }
 
   .search-kbd {
