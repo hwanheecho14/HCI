@@ -1,0 +1,74 @@
+/* ==========================================================================
+   디자인 토큰 (Design Tokens)
+   - 한양대학교 브랜드 컬러(한양 블루 & 라이온 골드) 기반의 고대비·일관된 체계
+   ========================================================================== */
+
+:root {
+  /* 브랜드 */
+  --hy-blue: #0e4a84;
+  --hy-blue-hover: #0a3a68;
+  --hy-navy: #082c50;
+  --hy-blue-tint: #edf4fb;
+  --hy-blue-line: #c4daf0;
+
+  /* 라이온 골드 (하냥이 · 즐겨찾기 · HCI 어노테이션 강조) */
+  --hy-gold: #b8820a;
+  --hy-gold-bright: #f5b922;
+  --hy-gold-bg: #fef9e8;
+  --hy-gold-line: #efd17a;
+
+  /* 뉴트럴 */
+  --canvas: #f4f7fb;
+  --surface: #ffffff;
+  --surface-muted: #f8fafd;
+  --ink: #111b27;
+  --ink-secondary: #3f4f63;
+  --ink-muted: #607186;
+  --line: #dbe4ef;
+  --line-strong: #b7c8dc;
+
+  /* 의미 색상 */
+  --ok-text: #0d6a3e;
+  --ok-bg: #e7f6ee;
+  --ok-line: #9ad8b8;
+
+  --warn-text: #9a4f00;
+  --warn-bg: #fff4e3;
+  --warn-line: #f3c178;
+
+  --purple-text: #5928a3;
+  --purple-bg: #f3ecff;
+
+  --teal-text: #0b6472;
+  --teal-bg: #e5f6f8;
+
+  --danger-text: #b42318;
+  --danger-bg: #feece9;
+
+  /* 라운드 · 그림자 */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --shadow-xs: 0 1px 3px rgba(10, 42, 74, 0.05);
+  --shadow-sm: 0 3px 10px rgba(10, 42, 74, 0.07);
+  --shadow-md: 0 10px 26px rgba(10, 42, 74, 0.12);
+  --shadow-lg: 0 22px 48px rgba(8, 32, 58, 0.22);
+
+  /* 접근성 포커스 링 */
+  --focus-ring: 0 0 0 3px rgba(14, 74, 132, 0.28);
+
+  /* 3단계 글자 크기 (가+ 기본 적용) */
+  --font-scale: 1.04;
+}
+
+html[data-font-size="normal"] {
+  --font-scale: 0.94;
+}
+
+html[data-font-size="large"] {
+  --font-scale: 1.04;
+}
+
+html[data-font-size="xlarge"] {
+  --font-scale: 1.15;
+}

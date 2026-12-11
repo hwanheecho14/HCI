@@ -1,62 +1,97 @@
 <!DOCTYPE html>
-<html lang="ko" data-font-size="large">
+<html lang="ko" data-font-size="large" data-user-mode="guide">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>한양인 HY-in 리디자인 | 직관적인 메뉴 &amp; 빠른 기능 검색</title>
-  <meta name="description" content="한양대학교 포털 한양인(HY-in)의 메뉴 구조와 가독성을 개선한 HCI 리디자인 프로토타입입니다." />
+  <title>한양인 HY-in UX 리디자인 | HCI 인터랙티브 프로토타입</title>
+  <meta name="description" content="한양대학교 홈페이지 및 학사정보 포털(HY-in)의 검색성, 메뉴 구조, 학과 커리큘럼 탐색, 단계별 이용 안내를 개선한 HCI 인터랙티브 프로토타입입니다." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/main.css" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">본문 바로가기</a>
 
-  <!-- 상단 헤더 -->
+  <!-- 상단 통합 헤더 -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#" class="brand" id="brand-reset" aria-label="한양인 홈으로 초기화">
-        <span class="brand-mark" aria-hidden="true">HY</span>
-        <span class="brand-text">
-          <strong>한양인 <span class="brand-sub">HY-in</span></strong>
-          <small>더 쉽고 큰 글씨로 찾는 한양대 통합 포털</small>
-        </span>
-      </a>
+      <div class="header-left">
+        <a href="#" class="brand" id="brand-reset" aria-label="한양인 홈으로 초기화">
+          <span class="brand-mark" aria-hidden="true">HY</span>
+          <span class="brand-text">
+            <strong>한양인 <span class="brand-sub">HY-in</span></strong>
+            <small>통합 학사 · 커리큘럼 포털</small>
+          </span>
+        </a>
+
+        <nav class="top-nav" aria-label="주요 영역 바로이동">
+          <a href="#shortcuts-section">바로가기</a>
+          <a href="#categories-section">전체 메뉴</a>
+          <a href="#curriculum-section">커리큘럼</a>
+          <a href="#notices-section">공지·일정</a>
+        </nav>
+      </div>
 
       <div class="header-controls">
-        <!-- 글자 크기 조절 (접근성 / 가독성 개선) -->
-        <div class="font-control" role="group" aria-label="글자 크기 조절">
-          <span class="font-control-label">글자 크기</span>
-          <button type="button" class="font-btn" data-size="normal" aria-pressed="false" title="기본 크기">가</button>
-          <button type="button" class="font-btn active" data-size="large" aria-pressed="true" title="크게 (기본 권장)">가+</button>
-          <button type="button" class="font-btn" data-size="xlarge" aria-pressed="false" title="아주 크게">가++</button>
+        <!-- 초보자 가이드 모드 ↔ 빠른 실행 모드 -->
+        <div class="mode-switch" role="group" aria-label="이용 모드 전환">
+          <button type="button" class="mode-btn active" data-set-mode="guide" aria-pressed="true" title="단계별 설명과 체크리스트 표시">
+            초보자 가이드
+          </button>
+          <button type="button" class="mode-btn" data-set-mode="quick" aria-pressed="false" title="설명 축약 및 단축 실행 중심">
+            ⚡ 빠른 실행
+          </button>
         </div>
 
-        <a
-          href="https://portal.hanyang.ac.kr/port.do"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-outline-sm"
-        >
-          기존 한양인 ↗
-        </a>
+        <!-- 발표 시연용 HCI 개선 포인트 토글 -->
+        <button type="button" class="hci-toggle-btn" id="hci-mode-toggle" aria-pressed="false">
+          <span aria-hidden="true">💡</span> HCI 개선 포인트
+        </button>
+
+        <!-- 글자 크기 조절 -->
+        <div class="font-control" role="group" aria-label="글자 크기 조절">
+          <button type="button" class="font-btn" data-font-btn="normal" aria-pressed="false" title="보통 글씨">가</button>
+          <button type="button" class="font-btn active" data-font-btn="large" aria-pressed="true" title="큰 글씨 (권장)">가+</button>
+          <button type="button" class="font-btn" data-font-btn="xlarge" aria-pressed="false" title="아주 큰 글씨">가++</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 발표자 시연 도크 (HCI 개선 포인트 ON 시 노출) -->
+    <div class="presenter-bar" id="presenter-bar" hidden>
+      <div class="container presenter-inner">
+        <div class="presenter-label">
+          <strong>발표 시연 모드 활성</strong>
+          <span>화면의 노란 <em>HCI 배지</em>를 누르면 이론·비교 카드가 열립니다.</span>
+        </div>
+        <div class="presenter-actions">
+          <button type="button" class="demo-chip" data-demo-scenario="search">① "공결" 검색</button>
+          <button type="button" class="demo-chip" data-demo-scenario="guide">② 공결 단계 가이드</button>
+          <button type="button" class="demo-chip" data-demo-scenario="curriculum">③ 이수체계도 연결</button>
+          <button type="button" class="demo-chip" data-demo-scenario="mode">④ 초보자/단축 비교</button>
+          <button type="button" class="demo-chip primary" id="open-hci-table-btn">Before/After 비교표</button>
+          <button type="button" class="presenter-close" id="presenter-bar-close" aria-label="발표 시연 모드 닫기">✕</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- 검색 히어로 섹션 -->
-  <section class="hero-search" aria-label="기능 통합 검색">
+  <!-- 히어로 + 통합 검색창 -->
+  <section class="hero" aria-label="통합 검색">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <span class="hero-badge">HCI 메뉴 구조 개선 프로토타입</span>
-        <h1>찾으시는 학사 기능을<br class="mobile-br" /> 바로 검색해 보세요</h1>
+        <span class="hero-eyebrow">HANYANG UNIVERSITY · HCI UX PROTOTYPE</span>
+        <h1>원하는 학사 기능과 커리큘럼을<br />한 번에 찾고, 순서대로 처리하세요</h1>
         <p class="hero-desc">
-          복잡한 <strong>신청 · 조회 · MY홈</strong> 분류 대신, 목적별로 한눈에 정리했습니다.
-          기능 이름, 관련 키워드, 초성(예: <code>ㅅㄱ</code>, <code>ㅈㄹ</code>)으로도 바로 찾을 수 있어요.
+          정확한 행정 용어를 외우지 않아도 됩니다. 일상어(<strong>공결, 장학, 학비, 커리큘럼</strong>)나
+          초성(<code>ㄱㄱ</code>, <code>ㅋㄹㅋㄹ</code>)으로 메뉴·과목·공지를 즉시 검색해 보세요.
         </p>
       </div>
 
-      <div class="search-box-wrap">
+      <!-- 통합 실시간 검색 + 자동완성 -->
+      <div class="search-box-wrap hci-anchor" id="search-box-wrap">
+        <button type="button" class="hci-pin hci-pin-top-right" data-hci-pin="search">HCI ① 통합 검색 · 재인</button>
         <div class="search-box" role="search">
           <span class="search-icon" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -64,98 +99,219 @@
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </span>
-          <label for="menu-search" class="sr-only">한양인 기능 검색</label>
+          <label for="global-search-input" class="sr-only">한양인 통합 검색</label>
           <input
             type="search"
-            id="menu-search"
+            id="global-search-input"
             class="search-input"
-            placeholder="무엇을 찾으시나요? 예: 수강신청, 성적, 등록금 고지서, 휴학, 증명서, ㄱㅅㅅ..."
+            placeholder="검색어를 입력하세요 (예: 공결, 커리큘럼, 장학, 휴학, HCI, ㄱㄱ)"
             autocomplete="off"
+            aria-autocomplete="list"
+            aria-controls="search-dropdown"
+            aria-expanded="false"
           />
-          <button type="button" id="search-clear" class="search-clear" aria-label="검색어 지우기" hidden>
-            ✕
-          </button>
-          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button type="button" id="global-search-clear" class="search-clear" aria-label="검색어 지우기" hidden>✕</button>
+          <kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd>
         </div>
 
-        <!-- 추천 검색어 칩 -->
-        <div class="quick-tags" aria-label="자주 찾는 검색어">
-          <span class="quick-tags-label">인기 검색</span>
-          <button type="button" class="tag-chip" data-query="수강신청">수강신청</button>
-          <button type="button" class="tag-chip" data-query="성적">성적 조회</button>
-          <button type="button" class="tag-chip" data-query="졸업사정">졸업사정</button>
-          <button type="button" class="tag-chip" data-query="등록금">등록금 고지서</button>
-          <button type="button" class="tag-chip" data-query="장학">장학금</button>
-          <button type="button" class="tag-chip" data-query="휴학">휴학 · 복학</button>
-          <button type="button" class="tag-chip" data-query="증명서">증명서 발급</button>
-          <button type="button" class="tag-chip" data-query="생활관">기숙사</button>
+        <!-- 실시간 자동완성 결과 드롭다운 -->
+        <div class="search-dropdown" id="search-dropdown" role="listbox" aria-label="실시간 검색 추천" hidden></div>
+
+        <!-- 인기 검색어 -->
+        <div class="chip-row" aria-label="추천 검색어">
+          <span class="chip-row-label">빠른 검색</span>
+          <button type="button" class="hero-chip" data-pick-query="공결">공결 신청</button>
+          <button type="button" class="hero-chip" data-pick-query="커리큘럼">커리큘럼</button>
+          <button type="button" class="hero-chip" data-pick-query="장학">장학금</button>
+          <button type="button" class="hero-chip" data-pick-query="수강신청">수강신청</button>
+          <button type="button" class="hero-chip" data-pick-query="휴학">휴·복학</button>
+          <button type="button" class="hero-chip" data-pick-query="증명서">증명서 발급</button>
+          <button type="button" class="hero-chip" data-pick-query="HCI">HCI 과목</button>
+          <button type="button" class="hero-chip" data-pick-query="ICT융합">ICT융합학부</button>
         </div>
 
-        <!-- 최근 검색어 (JS로 동적 표시) -->
-        <div class="recent-searches" id="recent-searches" hidden>
-          <span class="quick-tags-label">최근 검색</span>
-          <div class="recent-list" id="recent-list"></div>
-          <button type="button" class="recent-clear-btn" id="recent-clear-btn">기록 삭제</button>
+        <!-- 최근 검색어 -->
+        <div class="chip-row" id="recent-search-row" hidden>
+          <span class="chip-row-label">최근 검색</span>
+          <div class="recent-list" id="recent-search-list"></div>
+          <button type="button" class="recent-clear" id="recent-search-clear">기록 삭제</button>
+        </div>
+      </div>
+
+      <!-- 하냥이 웰컴 스트립 (장식 마스코트 + 명시적 액션 버튼 분리) -->
+      <div class="mascot-strip hci-anchor">
+        <button type="button" class="hci-pin hci-pin-top-right" data-hci-pin="identity">HCI ③ 하냥이 · 어포던스</button>
+        <div class="mascot-strip-left">
+          <div class="mascot-avatar" id="hero-hanyangie-avatar"></div>
+          <p class="mascot-speech" id="hero-hanyangie-speech">
+            안녕! <strong>초보자 가이드 모드</strong>에서는 공결·장학·휴학 절차를 단계별로 함께 확인해 드려요.
+          </p>
+        </div>
+        <div class="mascot-strip-actions">
+          <button type="button" class="btn-hero-soft" data-open-menu="excused-absence">공결 가이드 체험 →</button>
+          <a href="https://portal.hanyang.ac.kr/port.do" target="_blank" rel="noopener noreferrer" class="btn-hero-ghost">
+            기존 한양인 ↗
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 메인 콘텐츠 -->
-  <main id="main-content" class="container main-content">
-    <!-- 즐겨찾기 바 -->
-    <section class="favorites-section" id="favorites-section" aria-label="즐겨찾는 메뉴">
-      <div class="section-inline-header">
-        <h2>
-          <span class="star-accent" aria-hidden="true">★</span>
-          내가 즐겨찾는 메뉴
-          <span class="count-pill" id="fav-count">0</span>
-        </h2>
-        <p class="section-hint">자주 쓰는 메뉴의 별(☆)을 눌러 상단에 고정해 두세요.</p>
+  <!-- 메인 대시보드 -->
+  <main id="main-content" class="container main-dashboard">
+
+    <!-- 1. 자주 찾는 바로가기 & 내 신청 진행 현황 -->
+    <section id="shortcuts-section" class="dash-section hci-anchor" aria-labelledby="shortcuts-heading">
+      <button type="button" class="hci-pin hci-pin-section" data-hci-pin="shortcuts">HCI ④ 바로가기 · 상태 가시성</button>
+      <div class="section-head">
+        <div>
+          <h2 id="shortcuts-heading">
+            자주 찾는 바로가기
+            <span class="count-pill" id="fav-count-pill">8</span>
+          </h2>
+          <p class="section-sub" id="shortcuts-subtitle"></p>
+        </div>
+        <div class="inline-mode-pill hci-anchor" aria-label="바로가기 보기 모드">
+          <button type="button" class="hci-pin hci-pin-top-right" data-hci-pin="mode">HCI ② 모드 전환</button>
+          <button type="button" class="mini-mode-btn active" data-set-mode="guide" aria-pressed="true">가이드 보기</button>
+          <button type="button" class="mini-mode-btn" data-set-mode="quick" aria-pressed="false">단축 모드</button>
+        </div>
       </div>
-      <div class="favorites-grid" id="favorites-grid"></div>
+
+      <div class="shortcuts-grid" id="shortcuts-grid"></div>
+
+      <!-- 실시간 신청 진행 현황 (시스템 상태의 가시성) -->
+      <div class="status-tray">
+        <div class="status-tray-head">
+          <div>
+            <h3>내 신청 진행 현황 <span class="count-pill subtle" id="status-count-pill">1</span></h3>
+            <p>제출한 신청이 현재 어느 단계에 있는지 한눈에 확인하고, 시연용으로 다음 단계를 진행해 볼 수 있습니다.</p>
+          </div>
+          <button type="button" class="btn-outline-sm" data-open-menu="excused-absence">+ 새 공결 모의 신청</button>
+        </div>
+        <div class="tracker-list" id="submission-status-list"></div>
+      </div>
     </section>
 
-    <!-- 카테고리 네비게이션 (큰 버튼형 탭) -->
-    <section class="category-nav-section" aria-label="카테고리 선택">
-      <div class="section-inline-header">
-        <h2>주제별 전체 메뉴</h2>
-        <span class="result-summary" id="result-summary">전체 메뉴 불러오는 중...</span>
+    <!-- 2. 핵심 5대 카테고리 & 통합 메뉴 탐색 -->
+    <section id="categories-section" class="dash-section hci-anchor" aria-labelledby="categories-heading">
+      <button type="button" class="hci-pin hci-pin-section" data-hci-pin="categories">HCI ⑤ 5대 카테고리 · 멘탈 모델</button>
+      <div class="section-head">
+        <div>
+          <h2 id="categories-heading">주제별 핵심 메뉴</h2>
+          <p class="section-sub">복잡했던 신청 · 조회 · MY홈 분류를 학생의 실제 목적 기준 5개 카테고리로 통합했습니다.</p>
+        </div>
+        <span class="result-meta" id="menu-result-count"></span>
       </div>
 
-      <div class="category-tabs" id="category-tabs" role="tablist" aria-label="메뉴 카테고리">
-        <!-- JS로 렌더링 -->
+      <div class="cat-tabs" id="category-tabs" role="tablist" aria-label="핵심 메뉴 카테고리"></div>
+
+      <div class="toolbar-row">
+        <div class="filter-pills" id="action-filters" role="group" aria-label="업무 유형 필터">
+          <button type="button" class="filter-pill active" data-action-filter="all">전체 유형</button>
+          <button type="button" class="filter-pill" data-action-filter="신청">신청</button>
+          <button type="button" class="filter-pill" data-action-filter="조회">조회</button>
+          <button type="button" class="filter-pill" data-action-filter="발급">발급</button>
+          <button type="button" class="filter-pill" data-action-filter="탐색">탐색</button>
+          <button type="button" class="filter-pill" data-action-filter="바로가기">바로가기</button>
+        </div>
+        <button type="button" class="text-reset-btn" id="menu-reset-btn" hidden>검색 · 필터 초기화</button>
       </div>
 
-      <!-- 행동 유형 필터 (조회 / 신청 / 발급 / 바로가기) -->
-      <div class="filter-bar">
-        <div class="action-filters" id="action-filters" role="group" aria-label="업무 유형 필터">
-          <button type="button" class="filter-pill active" data-action="all">전체 유형</button>
-          <button type="button" class="filter-pill" data-action="조회">조회</button>
-          <button type="button" class="filter-pill" data-action="신청">신청</button>
-          <button type="button" class="filter-pill" data-action="발급">발급</button>
-          <button type="button" class="filter-pill" data-action="바로가기">바로가기</button>
-          <button type="button" class="filter-pill" data-action="설정">설정</button>
+      <div class="menu-board" id="menu-board" aria-live="polite"></div>
+
+      <div class="empty-box" id="menu-empty" hidden>
+        <h3>일치하는 메뉴가 없습니다</h3>
+        <p id="menu-empty-text"></p>
+        <button type="button" class="btn-primary" id="menu-empty-reset">전체 메뉴 다시 보기</button>
+      </div>
+    </section>
+
+    <!-- 3. 학과 · 커리큘럼 탐색기 (학년별 이수체계도) -->
+    <section id="curriculum-section" class="dash-section hci-anchor" aria-labelledby="curriculum-heading">
+      <button type="button" class="hci-pin hci-pin-section" data-hci-pin="curriculum">HCI ⑥ 학과 이수체계도</button>
+      <div class="section-head">
+        <div>
+          <h2 id="curriculum-heading">학과별 커리큘럼 · 이수체계도</h2>
+          <p class="section-sub">단과대와 학과를 선택하고 과목을 클릭하면 <strong>선수과목</strong>과 <strong>후수과목</strong> 연결이 즉시 표시됩니다.</p>
+        </div>
+        <div class="curr-legend" aria-label="과목 관계 범례">
+          <span class="legend-item"><i class="dot selected"></i>선택 과목</span>
+          <span class="legend-item"><i class="dot prereq"></i>선수과목</span>
+          <span class="legend-item"><i class="dot next"></i>후수과목</span>
+        </div>
+      </div>
+
+      <div class="surface-card curriculum-shell">
+        <div class="dept-quick-chips" id="dept-quick-chips" aria-label="대표 학과 빠른 선택"></div>
+
+        <div class="curr-controls">
+          <div class="select-pair">
+            <label class="inline-select">
+              <span>단과대학</span>
+              <select id="college-select"></select>
+            </label>
+            <label class="inline-select">
+              <span>학과 / 학부</span>
+              <select id="dept-select"></select>
+            </label>
+          </div>
+
+          <div class="filter-pills" id="course-type-filters" role="group" aria-label="이수구분 필터">
+            <button type="button" class="filter-pill active" data-ctype="all">전체</button>
+            <button type="button" class="filter-pill" data-ctype="기초필수">기초필수</button>
+            <button type="button" class="filter-pill" data-ctype="전공핵심">전공핵심</button>
+            <button type="button" class="filter-pill" data-ctype="전공심화">전공심화</button>
+            <button type="button" class="filter-pill" data-ctype="교양·프로젝트">프로젝트</button>
+          </div>
         </div>
 
-        <button type="button" class="reset-filters-btn" id="reset-filters-btn" hidden>
-          필터 초기화
-        </button>
+        <div class="curr-meta" id="curriculum-meta"></div>
+        <div class="curr-grid" id="curriculum-grid"></div>
+        <div class="course-detail-panel" id="course-detail-panel" aria-live="polite"></div>
+        <div class="saved-courses-bar" id="saved-courses-bar"></div>
       </div>
     </section>
 
-    <!-- 메뉴 카드 목록 영역 -->
-    <section class="menu-board" id="menu-board" aria-live="polite">
-      <!-- JS로 카테고리 섹션 및 메뉴 카드 렌더링 -->
-    </section>
+    <!-- 4. 공지사항 (캠퍼스/주제 필터) & 주요 학사일정 -->
+    <section id="notices-section" class="dash-section hci-anchor" aria-labelledby="notices-heading">
+      <button type="button" class="hci-pin hci-pin-section" data-hci-pin="notices">HCI ⑦ 필터 · 실행 동선 연결</button>
+      <div class="section-head">
+        <div>
+          <h2 id="notices-heading">통합 공지사항 · 학사일정</h2>
+          <p class="section-sub">내 캠퍼스와 관심 주제만 골라 보고, 공지 안에서 관련 신청 가이드로 바로 이동하세요.</p>
+        </div>
+      </div>
 
-    <!-- 검색 결과 없음 상태 -->
-    <section class="empty-state" id="empty-state" hidden>
-      <div class="empty-icon" aria-hidden="true">🔍</div>
-      <h3>검색 결과가 없습니다</h3>
-      <p id="empty-message">다른 키워드나 초성으로 다시 검색해 보세요.</p>
-      <div class="empty-actions">
-        <button type="button" class="btn-primary" id="empty-reset-btn">전체 메뉴 다시 보기</button>
+      <div class="notice-layout">
+        <div class="surface-card notices-card">
+          <div class="notice-filters-wrap">
+            <div class="filter-pills" id="notice-campus-filters" role="group" aria-label="캠퍼스 필터">
+              <button type="button" class="filter-pill active" data-notice-campus="전체">전체 캠퍼스</button>
+              <button type="button" class="filter-pill" data-notice-campus="서울">서울</button>
+              <button type="button" class="filter-pill" data-notice-campus="ERICA">ERICA</button>
+            </div>
+            <div class="filter-pills" id="notice-topic-filters" role="group" aria-label="공지 주제 필터">
+              <button type="button" class="filter-pill active" data-notice-topic="전체">전체</button>
+              <button type="button" class="filter-pill" data-notice-topic="학사">학사</button>
+              <button type="button" class="filter-pill" data-notice-topic="장학">장학</button>
+              <button type="button" class="filter-pill" data-notice-topic="취업">취업</button>
+              <button type="button" class="filter-pill" data-notice-topic="행사·비교과">행사·비교과</button>
+            </div>
+            <span class="result-meta" id="notice-count"></span>
+          </div>
+
+          <div class="notice-list" id="notice-list"></div>
+        </div>
+
+        <aside class="surface-card calendar-card" aria-label="다가오는 학사일정">
+          <div class="calendar-head">
+            <h3>다가오는 학사일정</h3>
+            <span class="static-tag">2026-2학기</span>
+          </div>
+          <ul class="calendar-list" id="calendar-list"></ul>
+          <p class="calendar-hint">일정을 누르면 관련된 가이드·메뉴로 바로 연결됩니다.</p>
+        </aside>
       </div>
     </section>
   </main>
@@ -164,73 +320,128 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>한양인 (HY-in) UX/메뉴 개선 프로토타입</strong>
-        <p>HCI 프로젝트용 메뉴 구조·검색성·가독성 개선 데모 사이트입니다. 실제 학사 처리는 공식 한양인 포털에서 진행됩니다.</p>
+        <strong>한양인 (HY-in) UX 리디자인 · HCI 과제 인터랙티브 프로토타입</strong>
+        <p>모든 커리큘럼·공지·신청 접수 내역은 수업 시연용 목업 데이터이며 브라우저 내부(localStorage)에만 저장됩니다.</p>
       </div>
-      <a
-        href="https://portal.hanyang.ac.kr/port.do"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="footer-link"
-      >
-        공식 한양인 포털 바로가기 (portal.hanyang.ac.kr) ↗
-      </a>
-    </div>
-  </footer>
-
-  <!-- 메뉴 상세 안내 모달 -->
-  <div class="modal-backdrop" id="menu-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div class="modal-badges" id="modal-badges"></div>
-        <button type="button" class="modal-close" id="modal-close" aria-label="닫기">✕</button>
-      </div>
-
-      <div class="modal-body">
-        <h2 id="modal-title" class="modal-title">메뉴 이름</h2>
-        <p id="modal-desc" class="modal-desc">메뉴 설명</p>
-
-        <div class="modal-info-box">
-          <div class="modal-info-row">
-            <span class="info-label">기존 한양인 위치</span>
-            <span class="info-value" id="modal-legacy-path">-</span>
-          </div>
-          <div class="modal-info-row">
-            <span class="info-label">주요 업무 내용</span>
-            <ul class="info-list" id="modal-tasks"></ul>
-          </div>
-          <div class="modal-info-row">
-            <span class="info-label">검색 키워드</span>
-            <div class="modal-keywords" id="modal-keywords"></div>
-          </div>
-        </div>
-
-        <div class="modal-notice">
-          <strong>안내:</strong> 현재 화면은 메뉴 구조 정리와 검색 경험 개선에 초점을 둔 프로토타입입니다.
-          실제 업무 처리는 공식 한양인 포털 로그인 후 이용하실 수 있습니다.
-        </div>
-
-        <div class="modal-related" id="modal-related-wrap" hidden>
-          <h3>함께 많이 찾는 연관 메뉴</h3>
-          <div class="related-list" id="modal-related-list"></div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <button type="button" class="btn-outline" id="modal-fav-btn">☆ 즐겨찾기 추가</button>
-        <a
-          href="https://portal.hanyang.ac.kr/port.do"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-primary"
-        >
-          공식 한양인에서 열기 ↗
+      <div class="footer-links">
+        <button type="button" class="text-reset-btn" data-demo-scenario="guide">공결 가이드 시연</button>
+        <a href="https://portal.hanyang.ac.kr/port.do" target="_blank" rel="noopener noreferrer" class="footer-ext">
+          공식 한양인 포털 ↗
         </a>
       </div>
     </div>
+  </footer>
+
+  <!-- 우측 하단 플로팅 하냥이 가이드 위젯 (명확한 버튼 레이블과 어포던스) -->
+  <div class="hanyangie-widget">
+    <div class="hanyangie-panel" id="hanyangie-panel" role="dialog" aria-label="하냥이 빠른 도움말" hidden>
+      <div class="hp-head">
+        <div class="hp-title-wrap">
+          <div id="hanyangie-panel-avatar"></div>
+          <div>
+            <strong>하냥이 빠른 가이드</strong>
+            <small>지금 어떤 상황이신가요?</small>
+          </div>
+        </div>
+        <button type="button" class="icon-close-btn" id="hanyangie-close" aria-label="도우미 닫기">✕</button>
+      </div>
+      <div class="hp-list">
+        <button type="button" class="hp-btn" data-helper-action="guide" data-helper-target="excused-absence">
+          <span>수업에 빠졌어요 (공결 신청 가이드)</span><span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="hp-btn" data-helper-action="guide" data-helper-target="scholarship-apply">
+          <span>장학금 신청 순서가 헷갈려요</span><span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="hp-btn" data-helper-action="curriculum" data-helper-target="cse">
+          <span>학과별 커리큘럼 · 선수과목 볼래요</span><span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="hp-btn" data-helper-action="guide" data-helper-target="leave-return">
+          <span>휴학 · 복학 절차가 궁금해요</span><span aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="hp-btn" data-helper-action="guide" data-helper-target="certificate-issue">
+          <span>무료 / 유료 증명서가 급히 필요해요</span><span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="hp-foot">
+        <button type="button" class="btn-outline-sm" data-helper-action="mode" data-helper-target="quick">⚡ 단축 모드</button>
+        <button type="button" class="btn-outline-sm" data-helper-action="hci">💡 Before/After 보기</button>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="hanyangie-fab"
+      id="hanyangie-fab"
+      aria-expanded="false"
+      aria-controls="hanyangie-panel"
+    >
+      <span class="fab-avatar" id="hanyangie-fab-avatar"></span>
+      <span class="fab-text">하냥이 가이드 열기</span>
+    </button>
   </div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <!-- 우측 슬라이드 가이드 / 빠른 실행 드로어 -->
+  <div class="drawer-backdrop" id="guide-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <div class="badge-group" id="drawer-badges"></div>
+          <h2 id="drawer-title">메뉴 제목</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="drawer-close" aria-label="패널 닫기">✕</button>
+      </div>
+
+      <div class="drawer-subbar">
+        <div class="inline-mode-pill" id="drawer-mode-switch" role="group" aria-label="패널 표시 방식">
+          <button type="button" class="mini-mode-btn active" data-drawer-mode="guide" aria-pressed="true">초보자 단계 가이드</button>
+          <button type="button" class="mini-mode-btn" data-drawer-mode="quick" aria-pressed="false">⚡ 빠른 실행 폼</button>
+        </div>
+        <button type="button" class="btn-outline-sm" id="drawer-fav-btn" aria-pressed="false">☆ 바로가기 추가</button>
+      </div>
+
+      <div class="drawer-body" id="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- 공지사항 상세 모달 -->
+  <div class="modal-backdrop" id="notice-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="notice-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="badge-group" id="notice-modal-badges"></div>
+        <button type="button" class="icon-close-btn" id="notice-modal-close" aria-label="닫기">✕</button>
+      </div>
+      <h2 id="notice-modal-title" class="modal-title"></h2>
+      <div id="notice-modal-body" class="modal-body"></div>
+      <div id="notice-modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- HCI 개선 포인트 / Before-After 비교 모달 -->
+  <div class="modal-backdrop" id="hci-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hci-modal-title" hidden>
+    <div class="modal-dialog modal-wide">
+      <div class="modal-head">
+        <span class="hci-modal-tag">💡 HCI 설계 근거 · 사용성 개선 비교</span>
+        <button type="button" class="icon-close-btn" id="hci-modal-close" aria-label="닫기">✕</button>
+      </div>
+      <h2 id="hci-modal-title" class="modal-title"></h2>
+      <div id="hci-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 상태 피드백 토스트 -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- 모듈화된 클라이언트 스크립트 (file:// 및 GitHub Pages 모두 무설정 실행) -->
+  <script defer src="js/data/catalog.js"></script>
+  <script defer src="js/data/curriculum.js"></script>
+  <script defer src="js/data/guides.js"></script>
+  <script defer src="js/data/notices.js"></script>
+  <script defer src="js/data/hciNotes.js"></script>
+  <script defer src="js/utils/search.js"></script>
+  <script defer src="js/components/hanyangie.js"></script>
+  <script defer src="js/components/curriculumView.js"></script>
+  <script defer src="js/components/guideDrawer.js"></script>
+  <script defer src="js/components/hciOverlay.js"></script>
+  <script defer src="js/app.js"></script>
 </body>
 </html>
