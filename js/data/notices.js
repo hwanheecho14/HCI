@@ -1,162 +1,153 @@
 /**
- * 통합 공지사항(캠퍼스 · 주제 필터 지원) 및 주요 학사일정 목업 데이터
- * - 공지 상세에서 관련 신청 가이드/섹션으로 곧바로 이어지도록 actionGuideId / actionSection 연결
+ * 캠퍼스(전체 / 서울캠퍼스 / ERICA캠퍼스) 및 카테고리(전체 / 학사 / 장학 / 취업/비교과 / 일반)별 공지사항
  */
 (function (global) {
-  const HYPortal = (global.HYPortal = global.HYPortal || {});
-  HYPortal.data = HYPortal.data || {};
+  const App = (global.HYinApp = global.HYinApp || {});
+  App.data = App.data || {};
 
   const NOTICES = [
     {
-      id: "n-1",
-      campus: "공통",
-      topic: "학사",
-      pinned: true,
-      badge: "D-5",
+      id: "ntc-1",
+      campus: "서울캠퍼스",
+      category: "학사",
       title: "2026학년도 2학기 기말고사 유고결석(공결) 신청 및 증빙서류 제출 안내",
+      date: "2026.12.11",
+      writer: "서울 학사팀",
+      summary: "기말고사 및 수업 기간 중 질병·병무·경조사·취업 면접 등으로 결석이 발생한 학생은 사유 종료일로부터 7일 이내에 온라인 공결 신청을 완료해야 합니다.",
+      points: [
+        "인정 사유: 병원 진료/입원, 예비군 소집, 직계가족 경조사, 공식 취업 면접 등",
+        "필수 증빙: 성명·일자·기관 직인이 포함된 공식 확인서 (단순 약국 영수증 제외)",
+        "승인 확인: 접수 후 단과대 행정팀 검토 및 담당 교수 확인 완료 시 출석 인정"
+      ],
+      ctaLabel: "공결 신청 바로가기",
+      ctaRoute: "excused-absence"
+    },
+    {
+      id: "ntc-2",
+      campus: "ERICA캠퍼스",
+      category: "학사",
+      title: "2027학년도 소프트웨어융합대학 학과 커리큘럼 및 이수체계도 개편 안내",
       date: "2026.12.10",
-      department: "학사팀",
-      summary: "기말고사 기간 중 질병·병무·취업 등으로 응시가 어려운 학생은 사유 종료일로부터 7일 이내에 증빙서류를 첨부해 공결 신청을 완료해야 합니다.",
-      bullets: [
-        "대상: 법정감염병·입원·응급진료, 병무 소집, 직계 경조사, 공식 취업 면접 등",
-        "필수 서류: 성명·일자·기관 직인이 포함된 공식 확인서(단순 약국 영수증 불가)",
-        "승인 절차: 온라인 접수 → 단과대 행정팀 검토 → 담당 교수 최종 확인"
+      writer: "ERICA 교무처",
+      summary: "ICT융합학부 및 인공지능학과의 2027학년도 권장 이수체계도와 선수·후수과목 연계 기준이 포털 내 '학과 커리큘럼' 메뉴에 반영되었습니다.",
+      points: [
+        "전공핵심 및 트랙별 권장 수강 학년 구조 직관화",
+        "캡스톤디자인 수강 전 권장 선수과목 안내 추가",
+        "학사 정보 > 학과 커리큘럼(교육과정)에서 즉시 조회 가능"
       ],
-      actionLabel: "공결 신청 가이드 바로 열기",
-      actionGuideId: "excused-absence"
+      ctaLabel: "학과 커리큘럼 확인하기",
+      ctaRoute: "curriculum",
+      ctaParam: "ict"
     },
     {
-      id: "n-2",
-      campus: "공통",
-      topic: "장학",
-      pinned: true,
-      badge: "접수중",
-      title: "2027학년도 1학기 국가장학금 1차 및 교내 복지장학금(사랑의실천) 신청 안내",
-      date: "2026.12.08",
-      department: "학생지원팀(장학)",
-      summary: "재학생은 원칙적으로 1차 신청 기간에 국가장학금을 신청해야 하며, 한양인 본인 명의 계좌 등록을 함께 마쳐야 교내장학 심사까지 연계됩니다.",
-      bullets: [
+      id: "ntc-3",
+      campus: "서울캠퍼스",
+      category: "장학",
+      title: "2027학년도 1학기 국가장학금 1차 및 교내 사랑의실천장학금 신청 안내",
+      date: "2026.12.09",
+      writer: "학생지원팀(장학)",
+      summary: "재학생은 원칙적으로 1차 신청 기간 내 국가장학금을 신청해야 하며, 한양인 본인 명의 계좌 등록을 완료해야 교내장학 심사까지 연계됩니다.",
+      points: [
         "신청 기간: 2026.11.24(화) ~ 2026.12.26(토) 18:00",
-        "가구원 정보제공 동의 기한 내 미완료 시 지원구간 미산정",
-        "한양인 내 학생 본인 명의 계좌 반드시 사전 점검"
+        "가구원 정보제공 동의 기한 내 미완료 시 학자금 지원구간 산정 불가",
+        "학생 서비스 > 장학 / 등록 메뉴에서 계좌 등록 상태 사전 확인 필수"
       ],
-      actionLabel: "장학금 신청 단계별 가이드 보기",
-      actionGuideId: "scholarship-apply"
+      ctaLabel: "장학 / 등록 메뉴로 이동",
+      ctaRoute: "scholarship"
     },
     {
-      id: "n-3",
-      campus: "서울",
-      topic: "학사",
-      pinned: false,
-      badge: "필수",
-      title: "[서울] 2026-2학기 기말 강의평가 실시 및 성적 열람 일정 안내",
+      id: "ntc-4",
+      campus: "ERICA캠퍼스",
+      category: "취업/비교과",
+      title: "2026 동계방학 HY-LU UX/UI 프로토타이핑 부트캠프 참가자 모집",
+      date: "2026.12.08",
+      writer: "ERICA 커리어개발센터",
+      summary: "실제 캠퍼스 서비스 사용성 개선 과제를 수행하며 디자인 시스템 설계와 프로토타이핑을 실습하는 2주 집중 비교과 과정입니다.",
+      points: [
+        "모집 대상: 전공 무관 재학생 및 휴학생 35명",
+        "수료 혜택: HY-LU 비교과 마일리지 30점 및 수료증 발급",
+        "신청 마감: 2026.12.20(일) 23:59까지"
+      ],
+      ctaLabel: "비교과 프로그램 보기",
+      ctaRoute: "extracurricular"
+    },
+    {
+      id: "ntc-5",
+      campus: "서울캠퍼스",
+      category: "학사",
+      title: "2026-2학기 기말 강의평가 참여 및 성적 열람·정정 일정 공지",
       date: "2026.12.07",
-      department: "서울 학사팀",
-      summary: "수강 중인 모든 교과목의 강의평가를 완료해야 기말 성적 공시 기간에 실시간 조회가 가능합니다.",
-      bullets: [
+      writer: "서울 학사팀",
+      summary: "수강 중인 모든 교과목의 익명 강의평가를 완료해야 기말 성적 공시 기간에 바로 성적을 조회할 수 있습니다.",
+      points: [
         "강의평가 기간: 2026.12.07(월) ~ 2026.12.28(월)",
         "성적 열람 및 정정 기간: 2026.12.29(화) ~ 2027.01.04(월)",
-        "평가 응답은 익명 처리되며 교수자에게는 통계 요약만 제공"
+        "출결·공결 반영 누락 확인 시 정정 기간 내 담당 교수님께 문의"
       ],
-      actionLabel: "성적 조회 · 강의평가 가이드 열기",
-      actionGuideId: "grade-lookup"
+      ctaLabel: "성적 조회 바로가기",
+      ctaRoute: "grades"
     },
     {
-      id: "n-4",
-      campus: "ERICA",
-      topic: "학사",
-      pinned: false,
-      badge: "신규",
-      title: "[ERICA] 2027학년도 소프트웨어융합대학 ICT융합학부 이수체계도 개편 안내",
+      id: "ntc-6",
+      campus: "서울캠퍼스",
+      category: "일반",
+      title: "기말고사 기간 백남학술정보관 제1~3열람실 24시간 연장 개방 안내",
       date: "2026.12.06",
-      department: "ERICA 교무처",
-      summary: "디자인·미디어·컬처테크놀로지 트랙별 권장 선수과목과 AI서비스경험설계 과목 연계 기준이 새롭게 업데이트되었습니다.",
-      bullets: [
-        "HCI이론및실습 수강 전 인터랙션디자인·사용자조사방법론 선수 권장",
-        "캡스톤프로젝트 연계 트랙 표기 직관화",
-        "아래 학과 커리큘럼 탐색기에서 선수·후수 관계를 바로 확인 가능"
-      ],
-      actionLabel: "ICT융합학부 커리큘럼 바로 보기",
-      actionDeptId: "ict"
-    },
-    {
-      id: "n-5",
-      campus: "서울",
-      topic: "취업",
-      pinned: false,
-      badge: "모집",
-      title: "[서울] 동계방학 UX/UI 프로덕트 디자이너 · 프론트엔드 현직자 멘토링 모집",
-      date: "2026.12.05",
-      department: "커리어개발센터",
-      summary: "IT 플랫폼 현직 동문과 함께 포트폴리오 리뷰, 사용성 평가 케이스 정리, 모의 면접을 진행하는 소그룹 멘토링입니다.",
-      bullets: [
-        "모집 대상: 전공 무관 재학생 및 졸업유예생 40명",
-        "활동 혜택: HY-LU 비교과 마일리지 적립 및 이수증 발급"
-      ],
-      actionLabel: "진로 · 취업 메뉴로 이동",
-      actionCategory: "career"
-    },
-    {
-      id: "n-6",
-      campus: "ERICA",
-      topic: "행사·비교과",
-      pinned: false,
-      badge: "마일리지",
-      title: "[ERICA] 2026 겨울 HY-LU AI 프로토타이핑 해커톤 참가팀 모집",
-      date: "2026.12.04",
-      department: "IC-PBL교수학습센터",
-      summary: "캠퍼스 생활 불편 문제를 발굴해 48시간 동안 인터랙티브 웹·앱 프로토타입으로 해결하는 융합 해커톤입니다.",
-      bullets: [
-        "팀 구성: 3~4인 (타 단과대 연합 팀 가산점)",
-        "우수팀 총장상·학장상 및 비교과 마일리지 지급"
-      ],
-      actionLabel: "진로 · 취업 메뉴로 이동",
-      actionCategory: "career"
-    },
-    {
-      id: "n-7",
-      campus: "공통",
-      topic: "학사",
-      pinned: false,
-      badge: "예고",
-      title: "2027학년도 1학기 일반휴학 · 복학(일반/제대) 신청 사전 일정 안내",
-      date: "2026.12.02",
-      department: "학사팀",
-      summary: "복학 예정자는 정규 수강신청 전에 반드시 복학 승인을 완료해야 하며, 제대복학자는 전역증을 사전에 PDF로 준비해 주세요.",
-      bullets: [
-        "1차 집중 신청 기간: 2027.01.25(월) ~ 2027.02.05(금)",
-        "군입대 휴학은 입영일 14일 전부터 수시 신청 가능"
-      ],
-      actionLabel: "휴·복학 신청 가이드 바로 열기",
-      actionGuideId: "leave-return"
-    },
-    {
-      id: "n-8",
-      campus: "서울",
-      topic: "행사·비교과",
-      pinned: false,
-      badge: "안내",
-      title: "[서울] 기말고사 기간 백남학술정보관 열람실 24시간 연장 개방 및 간식 행사",
-      date: "2026.12.01",
-      department: "백남학술정보관",
-      summary: "시험 기간 동안 제1~3열람실이 24시간 운영되며 모바일 학생증 좌석 배정 후 3시간 단위 연장이 가능합니다.",
-      bullets: [
+      writer: "백남학술정보관",
+      summary: "시험 기간 학생들의 학습 편의를 위해 열람실을 24시간 개방하며, 좌석 배정 및 그룹스터디룸 예약은 '시설 예약'에서 이용할 수 있습니다.",
+      points: [
         "연장 기간: 2026.12.09(수) ~ 2026.12.22(화)",
-        "하냥이 포토존 및 응원 간식 배부: 12.14(월) 18:00 로비"
+        "모바일 학생증 QR 체크인 후 3시간 단위 최대 3회 연장 가능"
       ],
-      actionLabel: "증명서 · 학생증 메뉴 확인",
-      actionGuideId: "certificate-issue"
+      ctaLabel: "시설 예약 바로가기",
+      ctaRoute: "facility"
+    },
+    {
+      id: "ntc-7",
+      campus: "ERICA캠퍼스",
+      category: "장학",
+      title: "[ERICA] 2026 동계방학 국가근로장학생 교내 근로기관 신청 안내",
+      date: "2026.12.05",
+      writer: "ERICA 학생지원팀",
+      summary: "동계방학 중 학술정보관, 단과대 행정실, 창업보육센터 등에서 근무할 교내 국가근로장학생을 모집합니다.",
+      points: [
+        "지원 자격: 한국장학재단 국가근로 신청 완료자 중 지원구간 충족 학생",
+        "근무 기간: 2026.12.28 ~ 2027.02.19 (시급 10,030원)"
+      ],
+      ctaLabel: "장학 / 등록 확인하기",
+      ctaRoute: "scholarship"
+    },
+    {
+      id: "ntc-8",
+      campus: "서울캠퍼스",
+      category: "취업/비교과",
+      title: "2027 상반기 공채 대비 동문 현직자 1:1 자기소개서·면접 컨설팅 안내",
+      date: "2026.12.04",
+      writer: "서울 커리어개발센터",
+      summary: "IT·반도체·금융·콘텐츠 직무별 현직 동문 멘토와 함께 서류 및 직무 면접을 점검하는 맞춤형 컨설팅 프로그램입니다.",
+      points: [
+        "운영 방식: 대면(학생회관 2층) 또는 Zoom 비대면 40분",
+        "신청 방법: 비교과 프로그램 메뉴에서 희망 직무 시간대 예약"
+      ],
+      ctaLabel: "비교과 프로그램 보기",
+      ctaRoute: "extracurricular"
+    },
+    {
+      id: "ntc-9",
+      campus: "ERICA캠퍼스",
+      category: "일반",
+      title: "[ERICA] 기말고사 기간 한대앞역 ↔ 캠퍼스 셔틀버스 야간 증편 운행",
+      date: "2026.12.03",
+      writer: "ERICA 총무관리처",
+      summary: "기말고사 기간 안전한 귀가를 지원하기 위해 평일 21:00~23:10 구간 셔틀버스 배차 간격을 10분으로 단축 운행합니다.",
+      points: [
+        "증편 기간: 2026.12.14(월) ~ 2026.12.21(월)",
+        "셔틀콕 승강장 출발 기준 실시간 배차 정보 확인 가능"
+      ],
+      ctaLabel: "셔틀 / 식단 안내 보기",
+      ctaRoute: "campus-info"
     }
   ];
 
-  const CALENDAR = [
-    { date: "12.07 ~ 12.28", label: "기말 강의평가 기간", status: "진행중", menuId: "grade-lookup" },
-    { date: "12.14 ~ 12.21", label: "2026-2학기 기말고사", status: "D-3", menuId: "excused-absence" },
-    { date: "~ 12.26", label: "2027-1 국가장학금 1차 마감", status: "접수중", menuId: "scholarship-apply" },
-    { date: "12.29 ~ 01.04", label: "성적 열람 및 정정 기간", status: "예정", menuId: "grade-lookup" },
-    { date: "01.25 ~ 02.05", label: "2027-1 휴·복학 신청", status: "예정", menuId: "leave-return" }
-  ];
-
-  HYPortal.data.NOTICES = NOTICES;
-  HYPortal.data.CALENDAR = CALENDAR;
+  App.data.NOTICES = NOTICES;
 })(window);
