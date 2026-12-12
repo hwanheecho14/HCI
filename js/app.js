@@ -398,15 +398,18 @@
 
       if (e.key === "/" && !inEditable) {
         e.preventDefault();
+        e.stopPropagation();
         closeModals();
         if (state.route !== "home") {
           navigate("home");
         }
-        const input = document.getElementById("global-search");
-        if (input) {
-          input.focus();
-          input.select();
-        }
+        setTimeout(() => {
+          const input = document.getElementById("global-search");
+          if (input) {
+            input.focus();
+            input.select();
+          }
+        }, 0);
         return;
       }
 

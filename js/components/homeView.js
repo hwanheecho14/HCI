@@ -36,11 +36,11 @@
               <span class="search-field-icon" aria-hidden="true">${icon("search")}</span>
               <label for="global-search" class="sr-only">한양인 통합 검색</label>
               <input
-                type="search"
+                type="text"
                 id="global-search"
                 class="search-input"
                 value="${escapeHtml(ctx.state.searchQuery)}"
-                placeholder="메뉴, 학과 커리큘럼, 공지를 검색해 보세요 (예: 공결, 커리큘럼, 수강신청)"
+                placeholder="메뉴, 학과 커리큘럼, 공지를 검색하세요"
                 autocomplete="off"
                 aria-autocomplete="list"
                 aria-controls="search-dropdown"
@@ -181,28 +181,33 @@
                 .join("")}
             </div>
 
-            <!-- 공지 목록 (최대 6건 깔끔하게 표시) -->
+            <!-- 공지 목록 (기본 6건, 전체 펼치기 지원) -->
             <div class="notice-list" id="home-notice-list"></div>
+            <div class="notice-more-wrap" id="home-notice-more" hidden></div>
           </div>
         </div>
       </section>
     `;
 
+    let showAllNotices = false;
+
     // 공지 목록 렌더링 함수
     function renderNoticeList() {
       const listEl = container.querySelector("#home-notice-list");
       const countEl = container.querySelector("#notice-total-text");
+      const moreEl = container.querySelector("#home-notice-more");
       const filtered = NOTICES.filter((n) => {
         if (ctx.state.noticeCampus !== "전체" && n.campus !== ctx.state.noticeCampus) return false;
         if (ctx.state.noticeCategory !== "전체" && n.category !== ctx.state.noticeCategory) return false;
         return true;
       });
 
-      const shown = filtered.slice(0, 6);
+      const shown = showAllNotices ? filtered : filtered.slice(0, 6);
       countEl.textContent = `총 ${filtered.length}건`;
 
       if (!shown.length) {
         listEl.innerHTML = `<div class="notice-empty">선택한 조건에 해당하는 공지사항이 없습니다.</div>`;
+        moreEl.hidden = true;
         return;
       }
 
@@ -221,6 +226,21 @@
           `;
         })
         .join("");
+
+      if (filtered.length > 6) {
+        moreEl.hidden = false;
+        moreEl.innerHTML = `
+          <button type="button" class="btn-ghost-sm" id="toggle-more-notices">
+            ${showAllNotices ? "간략히 보기 (6건)" : `전체 공지 더 보기 (+${filtered.length - 6}건)`}
+          </button>
+        `;
+        moreEl.querySelector("#toggle-more-notices").addEventListener("click", () => {
+          showAllNotices = !showAllNotices;
+          renderNoticeList();
+        });
+      } else {
+        moreEl.hidden = true;
+      }
     }
 
     // 실시간 검색 드롭다운 제어
@@ -376,7 +396,9 @@
         e.preventDefault();
         (items[activeIdx] || items[0]).click();
       } else if (e.key === "Escape") {
+        e.preventDefault();
         closeDropdown();
+        searchInput.blur();
       }
     });
 
@@ -433,6 +455,7 @@
     container.querySelector("#notice-campus-tabs").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-campus-tab]");
       if (!btn) return;
+      showAllNotices = false;
       ctx.state.noticeCampus = btn.dataset.campusTab;
       container.querySelectorAll("[data-campus-tab]").forEach((t) => {
         const on = t === btn;
@@ -445,6 +468,7 @@
     container.querySelector("#notice-cat-chips").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-notice-cat]");
       if (!btn) return;
+      showAllNotices = false;
       ctx.state.noticeCategory = btn.dataset.noticeCat;
       container.querySelectorAll("[data-notice-cat]").forEach((c) => {
         c.classList.toggle("active", c === btn);

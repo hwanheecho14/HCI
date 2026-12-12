@@ -214,8 +214,9 @@
   function renderCurriculum(container, ctx, params) {
     const { escapeHtml } = App.utils;
     const depts = App.data.DEPARTMENTS;
+    const colleges = ["전체 단과대", ...Array.from(new Set(depts.map((d) => d.college)))];
 
-    let campusFilter = "전체";
+    let collegeFilter = "전체 단과대";
     let deptId = (params && params.deptId) || "cse";
     let typeFilter = "전체";
     let selectedCode = (params && params.courseCode) || (deptId === "cse" ? "ITE3068" : null);
@@ -228,7 +229,7 @@
 
     function paint() {
       const visibleDepts =
-        campusFilter === "전체" ? depts : depts.filter((d) => d.campus === campusFilter);
+        collegeFilter === "전체 단과대" ? depts : depts.filter((d) => d.college === collegeFilter);
       if (!visibleDepts.some((d) => d.id === deptId)) {
         deptId = visibleDepts[0].id;
         selectedCode = visibleDepts[0].courses[0] ? visibleDepts[0].courses[0].code : null;
@@ -250,14 +251,14 @@
         )}
 
         <div class="card curriculum-card">
-          <!-- 상단 필터 컨트롤 -->
+          <!-- 상단 필터 컨트롤 (단과대 / 학과 선택) -->
           <div class="curr-toolbar">
             <div class="curr-selects">
               <label class="inline-field">
-                <span>캠퍼스</span>
-                <select id="curr-campus-select">
-                  ${["전체", "서울캠퍼스", "ERICA캠퍼스"]
-                    .map((c) => `<option value="${escapeHtml(c)}" ${campusFilter === c ? "selected" : ""}>${escapeHtml(c)}</option>`)
+                <span>단과대학</span>
+                <select id="curr-college-select">
+                  ${colleges
+                    .map((c) => `<option value="${escapeHtml(c)}" ${collegeFilter === c ? "selected" : ""}>${escapeHtml(c)}</option>`)
                     .join("")}
                 </select>
               </label>
@@ -268,7 +269,7 @@
                   ${visibleDepts
                     .map(
                       (d) =>
-                        `<option value="${escapeHtml(d.id)}" ${d.id === deptId ? "selected" : ""}>[${escapeHtml(d.college)}] ${escapeHtml(d.name)}</option>`
+                        `<option value="${escapeHtml(d.id)}" ${d.id === deptId ? "selected" : ""}>[${d.campus === "서울캠퍼스" ? "서울" : "ERICA"}] ${escapeHtml(d.name)}</option>`
                     )
                     .join("")}
                 </select>
@@ -406,8 +407,8 @@
         </div>
       `;
 
-      container.querySelector("#curr-campus-select").addEventListener("change", (e) => {
-        campusFilter = e.target.value;
+      container.querySelector("#curr-college-select").addEventListener("change", (e) => {
+        collegeFilter = e.target.value;
         paint();
       });
 

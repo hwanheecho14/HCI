@@ -1131,6 +1131,24 @@ mark {
   flex-shrink: 0;
 }
 
+.btn-primary:active,
+.btn-primary-sm:active,
+.btn-outline:active,
+.btn-outline-sm:active,
+.btn-ghost-sm:active,
+.btn-manual-header:active,
+.tag-btn:active,
+.chip-btn:active,
+.shortcut-card:active,
+.course-card:active {
+  transform: translateY(1px);
+}
+
+.notice-more-wrap {
+  margin-top: 12px;
+  text-align: center;
+}
+
 .notice-empty {
   padding: 36px 12px;
   text-align: center;
@@ -2526,5 +2544,9 @@ mark {
 
   .mobile-nav-panel {
     grid-template-columns: 1fr;
+  }
+
+  .shortcut-hint-btn {
+    display: none;
   }
 }

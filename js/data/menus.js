@@ -12,15 +12,15 @@
       id: "academics",
       label: "학사 정보",
       items: [
-        { id: "calendar", label: "학사 일정", desc: "월별 주요 학사 일정 및 마감일 확인" },
-        { id: "course-register", label: "수강신청", desc: "개설 강좌 검색, 수강신청 및 정정" },
-        { id: "grades", label: "성적 조회", desc: "학기별 성적 및 누적 평점(GPA) 확인" },
         {
           id: "curriculum",
           label: "학과 커리큘럼(교육과정)",
           desc: "단과대·학과별 1~4학년 이수체계도",
           highlight: true
-        }
+        },
+        { id: "calendar", label: "학사 일정", desc: "월별 주요 학사 일정 및 마감일 확인" },
+        { id: "course-register", label: "수강신청", desc: "개설 강좌 검색, 수강신청 및 정정" },
+        { id: "grades", label: "성적 조회", desc: "학기별 성적 및 누적 평점(GPA) 확인" }
       ]
     },
     {
