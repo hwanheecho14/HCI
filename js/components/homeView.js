@@ -40,7 +40,7 @@
                 id="global-search"
                 class="search-input"
                 value="${escapeHtml(ctx.state.searchQuery)}"
-                placeholder="메뉴, 학과 커리큘럼, 공지를 검색하세요"
+                placeholder="메뉴, 커리큘럼, 공지를 검색하세요"
                 autocomplete="off"
                 aria-autocomplete="list"
                 aria-controls="search-dropdown"
@@ -395,7 +395,7 @@
       } else if (e.key === "Enter" && !dropdown.hidden && items.length) {
         e.preventDefault();
         (items[activeIdx] || items[0]).click();
-      } else if (e.key === "Escape") {
+      } else if (e.key === "Escape" || e.key === "Esc" || e.code === "Escape" || e.keyCode === 27) {
         e.preventDefault();
         closeDropdown();
         searchInput.blur();

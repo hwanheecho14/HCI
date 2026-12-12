@@ -116,6 +116,11 @@
       });
       el.mobileNav.hidden = true;
       el.mobileMenuBtn.setAttribute("aria-expanded", "false");
+
+      const searchDropdown = document.getElementById("search-dropdown");
+      if (searchDropdown) searchDropdown.hidden = true;
+      const searchInput = document.getElementById("global-search");
+      if (searchInput) searchInput.setAttribute("aria-expanded", "false");
     }
 
     // SPA 화면 라우터
@@ -387,10 +392,24 @@
     });
 
     // ── 숙련 사용자용 전역 키보드 단축키 (/, Alt+1~6, Esc) ──────────────
+    function isEscapeKey(e) {
+      return e.key === "Escape" || e.key === "Esc" || e.code === "Escape" || e.keyCode === 27;
+    }
+
+    function handleEscape(e) {
+      if (!isEscapeKey(e)) return;
+      closeModals();
+      closeAllDropdowns();
+      const searchInput = document.getElementById("global-search");
+      if (searchInput && document.activeElement === searchInput) {
+        searchInput.blur();
+      }
+    }
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeModals();
-        closeAllDropdowns();
+      if (isEscapeKey(e)) {
+        e.preventDefault();
+        handleEscape(e);
         return;
       }
 
@@ -425,6 +444,8 @@
         }
       }
     });
+
+    document.addEventListener("keyup", handleEscape);
 
     renderHeaderNav();
     renderView();
